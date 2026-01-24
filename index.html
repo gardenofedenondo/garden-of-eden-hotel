@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -59,7 +59,13 @@ header.hero::after {
   padding: 30px;
 }
 
-.hero-content h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero-content h1 {
+  font-size: 3.8rem;               /* larger heading */
+  margin-bottom: 15px;
+  font-weight: 900;                 /* super bold */
+  text-shadow: 4px 4px 15px rgba(0,0,0,0.8); /* stronger shadow */
+}
+
 .hero-content p { font-size: 1.15rem; margin-bottom: 25px; }
 
 .hero-buttons a {
@@ -145,7 +151,7 @@ footer {
 
 /* Mobile */
 @media(max-width:600px){
-  header.hero h1 { font-size: 2.2rem; }
+  header.hero h1 { font-size: 2.6rem; }
 }
 </style>
 </head>
