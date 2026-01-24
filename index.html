@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -13,18 +13,17 @@
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: #f7f9fc;
-  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8ff;
+  color: #1f2937;
 }
 
 /* NAVBAR */
 nav {
-  background: #0f766e;
+  background: #0b5ed7;
   padding: 15px 30px;
   position: sticky;
   top: 0;
-  z-index: 100;
 }
 
 nav a {
@@ -40,97 +39,63 @@ nav a:hover {
 
 /* HERO */
 header {
-  height: 90vh;
-  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-  url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb") center/cover;
+  height: 80vh;
+  background: linear-gradient(135deg, #0b5ed7, #2563eb);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   color: white;
+  padding: 20px;
 }
 
 header h1 {
-  font-size: 3.2em;
+  font-size: 3em;
+  margin-bottom: 10px;
 }
 
 header p {
   font-size: 1.2em;
-  margin-top: 10px;
+  max-width: 600px;
+  margin: auto;
 }
 
 header button {
   margin-top: 25px;
   padding: 15px 35px;
   border: none;
-  background: #22c55e;
-  color: white;
+  background: white;
+  color: #0b5ed7;
   font-size: 1em;
   border-radius: 30px;
   cursor: pointer;
+  font-weight: bold;
 }
 
 header button:hover {
-  background: #16a34a;
+  background: #e5edff;
 }
 
 /* SECTIONS */
 section {
   padding: 60px 20px;
-  max-width: 1100px;
+  max-width: 900px;
   margin: auto;
 }
 
 section h2 {
   text-align: center;
-  margin-bottom: 35px;
-  color: #0f766e;
+  margin-bottom: 25px;
+  color: #0b5ed7;
 }
 
-/* ROOMS */
-.rooms {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
-  gap: 25px;
-}
-
-.room {
-  background: white;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-}
-
-.room img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.room div {
-  padding: 20px;
-}
-
-.room button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  background: #0f766e;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.room button:hover {
-  background: #115e59;
-}
-
-/* CONTACT */
+/* CONTACT BOX */
 .contact-box {
   background: white;
   padding: 30px;
-  border-radius: 15px;
+  border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  line-height: 2;
 }
 
 /* WHATSAPP FLOAT */
@@ -140,7 +105,7 @@ section h2 {
   right: 20px;
   background: #25d366;
   color: white;
-  padding: 15px 20px;
+  padding: 14px 20px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: bold;
@@ -148,7 +113,7 @@ section h2 {
 
 /* FOOTER */
 footer {
-  background: #0f766e;
+  background: #0b5ed7;
   color: white;
   text-align: center;
   padding: 20px;
@@ -168,75 +133,42 @@ footer {
 <nav>
   <a href="#home">Home</a>
   <a href="#about">About</a>
-  <a href="#rooms">Rooms</a>
   <a href="#contact">Contact</a>
 </nav>
 
 <header id="home">
   <div>
     <h1>Garden Of Eden Hotel</h1>
-    <p>Comfortable • Affordable • Peaceful</p>
-    <button onclick="document.getElementById('contact').scrollIntoView()">Book Now</button>
+    <p>A simple, comfortable, and affordable budget hotel located in Ondo City, Nigeria.</p>
+    <button onclick="document.getElementById('contact').scrollIntoView()">
+      Contact Us
+    </button>
   </div>
 </header>
 
 <section id="about">
   <h2>About Us</h2>
   <p style="text-align:center;">
-    Garden Of Eden Hotel is a comfortable and affordable budget hotel located in the heart of Ondo City.
-    We provide a peaceful environment, clean rooms, and friendly service for both short and long stays.
+    Garden Of Eden Hotel is a good budget hotel offering clean rooms, a calm environment,
+    and friendly service. We are ideal for travelers looking for comfort at an affordable price
+    in Ondo City.
   </p>
-</section>
-
-<section id="rooms">
-  <h2>Our Rooms</h2>
-
-  <div class="rooms">
-    <div class="room">
-      <img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb210b1">
-      <div>
-        <h3>Standard Room</h3>
-        <p>Simple and cozy room with basic amenities for a comfortable stay.</p>
-        <button>Contact to Book</button>
-      </div>
-    </div>
-
-    <div class="room">
-      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427">
-      <div>
-        <h3>Deluxe Room</h3>
-        <p>Spacious room with extra comfort and a relaxing atmosphere.</p>
-        <button>Contact to Book</button>
-      </div>
-    </div>
-
-    <div class="room">
-      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
-      <div>
-        <h3>Executive Room</h3>
-        <p>Ideal for guests who want more space and privacy.</p>
-        <button>Contact to Book</button>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section id="contact">
   <h2>Contact & Booking</h2>
 
   <div class="contact-box">
-    <p>📍 Ondo City, Ondo State, Nigeria</p>
-    <p>📞 Call: <a href="tel:08034398200">08034398200</a></p>
-    <p>💬 WhatsApp: <a href="https://wa.me/2348068546926">08068546926</a></p>
-    <p>📧 Email: gardenofedenhotelondo@gmail.com</p>
+    <p><strong>📍 Location:</strong> Ondo City, Ondo State, Nigeria</p>
+    <p><strong>📞 Phone Call:</strong> <a href="tel:08034398200">08034398200</a></p>
+    <p><strong>💬 WhatsApp Booking:</strong> 
+      <a href="https://wa.me/2348068546926">08068546926</a>
+    </p>
+    <p><strong>📧 Email:</strong> gardenofedenhotelondo@gmail.com</p>
 
-    <iframe 
-      src="https://www.google.com/maps?q=Ondo%20City%20Nigeria&output=embed"
-      width="100%" 
-      height="300" 
-      style="border:0; margin-top:20px;"
-      allowfullscreen>
-    </iframe>
+    <p style="margin-top:15px;">
+      For now, please contact us directly via phone call, WhatsApp, or email to make a booking.
+    </p>
   </div>
 </section>
 
