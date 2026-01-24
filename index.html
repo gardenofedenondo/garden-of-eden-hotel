@@ -1,196 +1,243 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Garden Of Eden Hotel | Ondo City</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Of Eden Hotel | Ondo City</title>
+<style>
+/* General */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background: #f2f6ff;
+  line-height: 1.6;
+}
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-      color: #333;
-    }
+a { text-decoration: none; }
 
-    a {
-      text-decoration: none;
-    }
+/* Navbar */
+nav {
+  background: #0b5ed7;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-    header.hero {
-      background: url('hero.jpg') center/cover no-repeat;
-      height: 95vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-    }
+nav span { color: white; font-weight: bold; font-size: 1.1em; }
+nav a { color: white; margin-left: 20px; font-weight: 500; }
+nav a:hover { text-decoration: underline; }
 
-    .hero-overlay {
-      background: rgba(0, 0, 0, 0.6);
-      padding: 45px;
-      text-align: center;
-      border-radius: 18px;
-      max-width: 900px;
-    }
+/* Hero */
+header.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(to bottom, #87ceeb, #0b5ed7);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
 
-    .hero-overlay h1 {
-      font-size: 3.2rem;
-      margin-bottom: 15px;
-    }
+header.hero::after {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.35);
+}
 
-    .hero-overlay p {
-      font-size: 1.15rem;
-    }
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  padding: 30px;
+}
 
-    .hero-buttons {
-      margin-top: 30px;
-    }
+.hero-content h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero-content p { font-size: 1.15rem; margin-bottom: 25px; }
 
-    .btn {
-      display: inline-block;
-      padding: 14px 26px;
-      background: #0a4fa3;
-      color: #fff;
-      border-radius: 30px;
-      margin: 5px;
-      font-weight: bold;
-    }
+.hero-buttons a {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 30px;
+  margin: 5px;
+  font-weight: bold;
+  color: white;
+}
 
-    .btn.outline {
-      background: transparent;
-      border: 2px solid #fff;
-    }
+.hero-buttons .btn-primary { background: #0b5ed7; }
+.hero-buttons .btn-outline { background: transparent; border: 2px solid white; }
 
-    section {
-      padding: 60px 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
+/* Sections */
+section { max-width: 1100px; margin: auto; padding: 60px 20px; }
+section h2 { text-align: center; color: #0b5ed7; margin-bottom: 20px; }
+section p.subtitle { text-align: center; max-width: 700px; margin: auto; color: #475569; }
 
-    section h2 {
-      color: #0a4fa3;
-      font-size: 2rem;
-      margin-bottom: 20px;
-      text-align: center;
-    }
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
 
-    .center {
-      text-align: center;
-    }
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
 
-    ul {
-      max-width: 700px;
-      margin: auto;
-    }
+.card h3 { color: #0b5ed7; margin-bottom: 10px; }
 
-    ul li {
-      margin-bottom: 10px;
-      font-size: 1.05rem;
-    }
+/* Features list */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
 
-    .contact-box {
-      background: #f4f7fb;
-      padding: 35px;
-      border-radius: 16px;
-    }
+.feature {
+  background: #fff;
+  border-left: 5px solid #3b82f6;
+  padding: 25px;
+  border-radius: 10px;
+}
 
-    footer {
-      background: #0a4fa3;
-      color: #fff;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-  </style>
+/* Contact */
+.contact-box {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  line-height: 2;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background: #0b5ed7;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  header.hero h1 { font-size: 2.2rem; }
+}
+</style>
 </head>
-
 <body>
 
-  <!-- HERO SECTION -->
-  <header class="hero">
-    <div class="hero-overlay">
-      <h1>Garden Of Eden Hotel</h1>
-      <p>
-        A simple, comfortable, and affordable budget hotel located in Ondo City, Nigeria.
-        We provide a calm environment, clean rooms, and friendly service for travelers,
-        families, and business guests.
-      </p>
+<!-- NAVBAR -->
+<nav>
+  <span>Garden Of Eden Hotel</span>
+  <div>
+    <a href="#about">About</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-      <div class="hero-buttons">
-        <a href="https://wa.me/2348068546926" class="btn">WhatsApp Booking</a>
-        <a href="#contact" class="btn outline">Contact Us</a>
-      </div>
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Garden Of Eden Hotel</h1>
+    <p>
+      A simple, comfortable, and affordable budget hotel located in Ondo City, Nigeria.
+      We provide a calm environment, clean rooms, and friendly service for travelers,
+      families, and business guests.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/2348068546926" class="btn-primary">WhatsApp Booking</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- ABOUT -->
-  <section>
-    <h2>About Garden Of Eden Hotel</h2>
-    <p>
-      Garden Of Eden Hotel is a well-maintained budget hotel situated in Ondo City,
-      Ondo State, Nigeria. Our hotel is designed to provide guests with a peaceful
-      and secure place to relax after a long day.
-    </p>
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Garden Of Eden Hotel</h2>
+  <p class="subtitle">
+    Garden Of Eden Hotel is a well-maintained budget hotel situated in Ondo City, Ondo State, Nigeria.
+    Our goal is to provide guests with a peaceful, secure, and welcoming environment suitable for short and long stays.
+  </p>
 
-    <p>
-      We welcome guests visiting Ondo City for business, family events, official
-      duties, or leisure. Our rooms are kept clean and comfortable, and our staff
-      are always ready to assist you to ensure a pleasant stay.
-    </p>
-
-    <p>
-      At Garden Of Eden Hotel, we believe that quality accommodation should be
-      affordable. Our goal is to give our guests good value for their money
-      without compromising comfort or safety.
-    </p>
-  </section>
-
-  <!-- WHY CHOOSE US -->
-  <section>
-    <h2>Why Choose Us</h2>
-    <ul>
-      <li>✔ Clean, quiet, and comfortable rooms</li>
-      <li>✔ Affordable rates suitable for all guests</li>
-      <li>✔ Calm and secure environment</li>
-      <li>✔ Friendly and responsive staff</li>
-      <li>✔ Easy booking via WhatsApp or phone call</li>
-      <li>✔ Convenient location within Ondo City</li>
-    </ul>
-  </section>
-
-  <!-- LOCATION -->
-  <section>
-    <h2>Our Location</h2>
-    <p class="center">
-      📍 <strong>Address:</strong> Gani Fawehinmi Street, Ondo City 351101,  
-      Ondo State, Nigeria
-    </p>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact & Booking</h2>
-
-    <div class="contact-box">
-      <p><strong>📞 Phone Call:</strong> 08034398200</p>
-      <p><strong>💬 WhatsApp Booking:</strong> 08068546926</p>
-      <p><strong>📧 Email:</strong> gardenofedenhotelondo@gmail.com</p>
-
-      <p>
-        For now, please contact us directly via phone call or WhatsApp
-        to make enquiries or book a room.
-      </p>
+  <div class="cards">
+    <div class="card">
+      <h3>Comfortable Stay</h3>
+      <p>Clean and quiet rooms designed for rest and relaxation.</p>
     </div>
-  </section>
+    <div class="card">
+      <h3>Affordable Pricing</h3>
+      <p>Budget-friendly rates without compromising comfort and service.</p>
+    </div>
+    <div class="card">
+      <h3>Friendly Staff</h3>
+      <p>Our staff are welcoming and ready to assist you anytime.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>
-      © 2026 Garden Of Eden Hotel, Ondo City.  
-      All Rights Reserved.
-    </p>
-  </footer>
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <h2>Why Choose Us</h2>
+  <div class="features">
+    <div class="feature">✔ Safe and quiet location in Ondo City</div>
+    <div class="feature">✔ Reliable electricity and 24/7 light</div>
+    <div class="feature">✔ Easy booking via phone or WhatsApp</div>
+    <div class="feature">✔ Suitable for business and personal stays</div>
+    <div class="feature">✔ Clean and well-maintained environment</div>
+    <div class="feature">✔ Helpful and responsive management</div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section>
+  <h2>Our Location</h2>
+  <p class="subtitle">📍 Address: Gani Fawehinmi Street, Ondo City 351101, Ondo State, Nigeria</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact & Booking</h2>
+  <div class="contact-box">
+    <p><strong>📞 Phone Call:</strong> 08034398200</p>
+    <p><strong>💬 WhatsApp Booking:</strong> 08068546926</p>
+    <p><strong>📧 Email:</strong> gardenofedenhotelondo@gmail.com</p>
+    <p>For now, please contact us directly via phone call or WhatsApp to make bookings or enquiries.</p>
+  </div>
+</section>
+
+<!-- WhatsApp Floating -->
+<a href="https://wa.me/2348068546926" class="whatsapp">WhatsApp Booking</a>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Garden Of Eden Hotel, Ondo City. All Rights Reserved.
+</footer>
 
 </body>
 </html>
